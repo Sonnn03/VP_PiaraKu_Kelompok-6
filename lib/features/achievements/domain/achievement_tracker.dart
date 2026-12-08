@@ -62,8 +62,9 @@ class AchievementTracker {
     await _unlock(AchievementId.sahabatPertama);
 
     if (itemId == AchievementRules.medicineItemId) {
-      final pet = _pets.petById(petId);
-      if (pet is Pet && pet.status != PetStatus.sakit) {
+      final matchingPets = _pets.pets.where((pet) => pet.id == petId);
+      if (matchingPets.isNotEmpty &&
+          matchingPets.first.status != PetStatus.sakit) {
         await _unlock(AchievementId.dokterHewan);
       }
     }

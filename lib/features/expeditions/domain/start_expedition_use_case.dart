@@ -4,7 +4,6 @@ import 'package:afl_3/features/expeditions/domain/destination.dart';
 import 'package:afl_3/features/expeditions/domain/expedition_rules.dart';
 import 'package:afl_3/features/pets/data/game_clock_repository.dart';
 import 'package:afl_3/features/pets/data/pet_repository.dart';
-import 'package:afl_3/core/models/action_result.dart';
 import 'package:afl_3/core/models/pet.dart';
 /// FR-EKS-02 / FR-EKS-03 berangkat ekspedisi.
 ///
