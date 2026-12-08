@@ -21,7 +21,7 @@ class Destination {
   final int hours;
   final int minEnergy;
   final int energyCost;
-  final Stage minStage;
+  final PetStage minStage;
   final int coinMin;
   final int coinMax;
 
@@ -31,7 +31,7 @@ class Destination {
     int? hours,
     int? minEnergy,
     int? energyCost,
-    Stage? minStage,
+    PetStage? minStage,
     int? coinMin,
     int? coinMax,
   }) {

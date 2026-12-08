@@ -128,14 +128,14 @@ class ExpeditionRepositoryImpl extends ChangeNotifier
     );
   }
 
-  static Stage _stageFromId(String id) {
+  static PetStage _stageFromId(String id) {
     switch (id) {
       case 'bayi':
-        return Stage.bayi;
+        return PetStage.bayi;
       case 'remaja':
-        return Stage.remaja;
+        return PetStage.remaja;
       case 'dewasa':
-        return Stage.dewasa;
+        return PetStage.dewasa;
     }
     throw FormatException('Tahap tidak dikenal dari server: $id');
   }

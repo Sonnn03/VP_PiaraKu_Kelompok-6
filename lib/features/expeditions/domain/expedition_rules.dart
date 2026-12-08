@@ -31,19 +31,19 @@ abstract final class ExpeditionRules {
 
   static String itemName(String itemId) => rewardItemNames[itemId] ?? itemId;
 
-  static String stageLabel(Stage stage) {
+  static String stageLabel(PetStage stage) {
     switch (stage) {
-      case Stage.bayi:
+      case PetStage.bayi:
         return 'Bayi';
-      case Stage.remaja:
+      case PetStage.remaja:
         return 'Remaja';
-      case Stage.dewasa:
+      case PetStage.dewasa:
         return 'Dewasa';
     }
   }
 
   /// "Butuh tahap Remaja" / "Butuh tahap Dewasa".
-  static String stageTooLowMessage(Stage required) =>
+  static String stageTooLowMessage(PetStage required) =>
       'Butuh tahap ${stageLabel(required)}';
 
   /// Memeriksa syarat berangkat sesuai dengan FR-EKS-02 dan berhenti di
