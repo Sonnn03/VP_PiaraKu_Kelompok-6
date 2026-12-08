@@ -1,0 +1,1 @@
+enum PetStatus {sakit, lapar, lelah, sehat}
