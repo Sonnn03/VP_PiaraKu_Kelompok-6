@@ -1,0 +1,1 @@
+enum PetStage { bayi, remaja, dewasa}
