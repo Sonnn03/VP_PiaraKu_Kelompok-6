@@ -58,7 +58,7 @@ class Pet {
   /// Status diturunkan, dicek dari atas ke bawah.
   PetStatus get status {
     if (hunger >= PetRules.sickHungerThreshold ||
-        happiness <= PetRules.sickHappinessThreshold) {
+        happiness < PetRules.sickHappinessThreshold) {
       return PetStatus.sakit;
     }
     if (hunger >= PetRules.hungryHungerThreshold) return PetStatus.lapar;
