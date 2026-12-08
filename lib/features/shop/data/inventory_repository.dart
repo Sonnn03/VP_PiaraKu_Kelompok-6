@@ -12,4 +12,8 @@ abstract class InventoryRepository implements Listenable {
   Future<void> add(String itemId, int quantity);
 
   Future<bool> remove(String itemId, [int quantity = 1]);
+
+  getQuantity(String itemIdBola) {}
+
+  Future<void> consumeItem(String itemId) async {}
 }

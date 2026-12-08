@@ -22,4 +22,8 @@ class StorageService {
       _prefs.setString(key, value);
 
   Future<bool> remove(String key) => _prefs.remove(key);
+
+  Future<void> write(String storageKey, String jsonEncode) async {}
+
+  Object? read(String storageKey) {}
 }

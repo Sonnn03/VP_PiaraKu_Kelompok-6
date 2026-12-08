@@ -18,7 +18,7 @@ class WalletRepositoryImpl extends ChangeNotifier implements WalletRepository {
   Future<void> load() async {
     final raw = _storage.read(_storageKey);
     if (raw == null) return;
-    final decoded = jsonDecode(raw) as List<dynamic>;
+    final decoded = jsonDecode(raw as String) as List<dynamic>;
     _transactions = List.unmodifiable(
       decoded.map((e) => Transaction.fromJson(e as Map<String, dynamic>)),
     );
@@ -33,6 +33,24 @@ class WalletRepositoryImpl extends ChangeNotifier implements WalletRepository {
   List<Transaction> get recentTransactions => _transactions.reversed
       .take(kRecentTransactionCount)
       .toList(growable: false);
+
+  @override
+  Future<void> addCoins(int amount, String description, int hour) async {
+    await record(
+      hour: hour,
+      amount: amount,
+      description: description,
+    );
+  }
+
+  @override
+  Future<void> deductCoins(int amount, String description, int hour) async {
+    await record(
+      hour: hour,
+      amount: -amount,
+      description: description,
+    );
+  }
 
   @override
   Future<bool> record({
@@ -50,7 +68,7 @@ class WalletRepositoryImpl extends ChangeNotifier implements WalletRepository {
     return true;
   }
 
-  Future<void> _save() => _storage.write(
+  Future<void> _save() => _storage.setString(
         _storageKey,
         jsonEncode(_transactions.map((t) => t.toJson()).toList()),
       );

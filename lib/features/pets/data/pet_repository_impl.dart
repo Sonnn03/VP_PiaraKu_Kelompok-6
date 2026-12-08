@@ -103,7 +103,7 @@ class PetRepositoryImpl extends PetRepository {
   }
 
   @override
-  Future<void> updatePet(Pet pet) async {
+  Future<void> updatePet(Pet pet, int index) async {
     _pets = _pets.map((p) => p.id == pet.id ? pet : p).toList();
     await _persistPets();
     notifyListeners();

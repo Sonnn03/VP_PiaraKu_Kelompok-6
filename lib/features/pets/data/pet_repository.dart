@@ -42,4 +42,6 @@ abstract class PetRepository extends ChangeNotifier {
 
   /// Mencatat bahwa [petId] telah minum Vitamin pada [day] tertentu.
   Future<void> recordVitaminUsed(String petId, int day);
+
+  Object? petById(String petId) {}
 }

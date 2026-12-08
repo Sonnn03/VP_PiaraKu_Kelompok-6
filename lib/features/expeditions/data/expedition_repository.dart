@@ -51,4 +51,10 @@ abstract class ExpeditionRepository implements Listenable {
   /// Menghapus hadiah tertunda dan menambah [claimedRewardCount] (satu
   /// langkah atomik) — hanya dipanggil setelah klaim benar-benar berhasil.
   Future<void> completeClaim(String rewardId);
+
+  bool isPetOnExpedition(String id);
+
+  int? getActiveExpeditionEndHour(String petId) {}
+
+  Future<void> processFinishedExpeditions(int newHour) async {}
 }

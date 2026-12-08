@@ -10,7 +10,7 @@ import 'package:afl_3/features/expeditions/data/expedition_service.dart';
 import 'package:afl_3/features/expeditions/domain/destination.dart';
 import 'package:afl_3/features/expeditions/domain/pending_reward.dart';
 
-class ExpeditionRepositoryImpl extends ChangeNotifier
+abstract class ExpeditionRepositoryImpl extends ChangeNotifier
     implements ExpeditionRepository {
   ExpeditionRepositoryImpl({
     required ExpeditionService service,
