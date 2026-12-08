@@ -58,12 +58,13 @@ class AchievementTracker {
   /// * Sahabat Pertama: Feed berhasil yang pertama.
   /// * Dokter Hewan: Obat yang diterima (hanya mungkin saat pet Sakit,
   ///   FR-PET-05) dan pet itu kini tidak Sakit lagi.
-  Future<void> onPetFed({required String petId, required String itemId}) async {
+  Future<void> onPetFed({required String petId, required String itemId, required Pet pet, required bool wasSick}) async {
     await _unlock(AchievementId.sahabatPertama);
 
     if (itemId == AchievementRules.medicineItemId) {
-      final pet = _pets.petById(petId);
-      if (pet != null && pet.status != PetStatus.sakit) {
+      final matchingPets = _pets.pets.where((pet) => pet.id == petId);
+      if (matchingPets.isNotEmpty &&
+          matchingPets.first.status != PetStatus.sakit) {
         await _unlock(AchievementId.dokterHewan);
       }
     }
@@ -115,7 +116,7 @@ class AchievementTracker {
 
   bool _familyComplete() => _pets.pets.length >= AchievementRules.familySize;
 
-  bool _anyAdult() => _pets.pets.any((p) => p.stage == Stage.dewasa);
+  bool _anyAdult() => _pets.pets.any((p) => p.stage == PetStage.dewasa);
 
   /// Membuka pencapaian (sekali saja) lalu mencatat hadiahnya sebagai
   /// transaksi "Pencapaian: <nama>" (FR-PCP-01).
@@ -125,10 +126,16 @@ class AchievementTracker {
     final newlyUnlocked = await _achievements.unlock(id, hour);
     if (!newlyUnlocked) return;
     final definition = AchievementRules.definitionOf(id);
-    await _wallet.addTransaction(
+    await _wallet.record(
       hour: hour,
       amount: definition.reward,
       description: AchievementRules.rewardDescription(definition.name),
     );
   }
+
+  Future<void> onPetPlayed({required Pet pet}) async {}
+
+  Future<void> onPetAdopted({required int totalPets}) async {}
+
+  Future<void> onTimeAdvanced(int newHour) async {}
 }

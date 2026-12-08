@@ -12,4 +12,8 @@ abstract class WalletRepository implements Listenable {
     required int amount,
     required String description,
   });
+
+  Future<void> addCoins(int coinsEarned, String playTransactionDescription, int currentHour) async {}
+
+  Future<void> deductCoins(int adoptCost, String adoptDescription, int currentHour) async {}
 }

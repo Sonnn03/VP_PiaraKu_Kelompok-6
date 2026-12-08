@@ -37,7 +37,7 @@ class AchievementRepositoryImpl extends ChangeNotifier
 
   @override
   Future<void> load() async {
-    final raw = await _storage.read(storageKey);
+    final raw = await _storage.getString(storageKey);
     if (raw == null) return;
     try {
       final json = jsonDecode(raw) as Map<String, dynamic>;
@@ -57,7 +57,7 @@ class AchievementRepositoryImpl extends ChangeNotifier
   Future<bool> unlock(AchievementId id, int hour) async {
     if (_unlockedAt.containsKey(id)) return false;
     _unlockedAt[id] = hour; // ditandai SEBELUM await: tidak mungkin terbuka dua kali
-    await _storage.write(
+    await _storage.setString(
       storageKey,
       jsonEncode({for (final e in _unlockedAt.entries) e.key.name: e.value}),
     );

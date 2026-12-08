@@ -142,7 +142,7 @@ class AdvanceTimeUseCase {
     }
 
     if (runawayMessages.isNotEmpty) {
-      return ActionResult.success(message: runawayMessages.join('\n'));
+      return ActionResult.success(runawayMessages.join('\n'));
     }
     return ActionResult.success();
   }

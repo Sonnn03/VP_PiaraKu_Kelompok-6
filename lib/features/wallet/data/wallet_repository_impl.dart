@@ -35,6 +35,24 @@ class WalletRepositoryImpl extends ChangeNotifier implements WalletRepository {
       .toList(growable: false);
 
   @override
+  Future<void> addCoins(int amount, String description, int hour) async {
+    await record(
+      hour: hour,
+      amount: amount,
+      description: description,
+    );
+  }
+
+  @override
+  Future<void> deductCoins(int amount, String description, int hour) async {
+    await record(
+      hour: hour,
+      amount: -amount,
+      description: description,
+    );
+  }
+
+  @override
   Future<bool> record({
     required int hour,
     required int amount,
@@ -50,7 +68,7 @@ class WalletRepositoryImpl extends ChangeNotifier implements WalletRepository {
     return true;
   }
 
-  Future<void> _save() => _storage.write(
+  Future<void> _save() => _storage.setString(
         _storageKey,
         jsonEncode(_transactions.map((t) => t.toJson()).toList()),
       );

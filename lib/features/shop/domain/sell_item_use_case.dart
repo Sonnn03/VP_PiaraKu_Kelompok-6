@@ -19,10 +19,10 @@ class SellItemUseCase {
 
   Future<ActionResult> execute(String itemId) async {
     final item = findKnownItem(itemId);
-    if (item == null) return const ActionResult.failure(kMsgUnknownItem);
+    if (item == null) return ActionResult.failure(kMsgUnknownItem);
 
     final removed = await _inventory.remove(itemId);
-    if (!removed) return const ActionResult.failure(kMsgOutOfStock);
+    if (!removed) return ActionResult.failure(kMsgOutOfStock);
 
     final price = item.price * kSellPercent ~/ 100;
     await _wallet.record(
@@ -30,6 +30,6 @@ class SellItemUseCase {
       amount: price,
       description: 'Jual ${item.name}',
     );
-    return const ActionResult.success();
+    return ActionResult.success();
   }
 }

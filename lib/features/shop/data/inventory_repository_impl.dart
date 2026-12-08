@@ -33,6 +33,9 @@ class InventoryRepositoryImpl extends ChangeNotifier
   int countOf(String itemId) => _items[itemId] ?? 0;
 
   @override
+  int getQuantity(String itemId) => countOf(itemId);
+
+  @override
   bool canAdd(int quantity) => totalCount + quantity <= kInventoryCapacity;
 
   @override
@@ -57,6 +60,10 @@ class InventoryRepositoryImpl extends ChangeNotifier
     await _save();
     return true;
   }
+
+  @override
+  Future<bool> consumeItem(String itemId, [int quantity = 1]) =>
+      remove(itemId, quantity);
 
   Future<void> _save() => _storage.write(_storageKey, jsonEncode(_items));
 }

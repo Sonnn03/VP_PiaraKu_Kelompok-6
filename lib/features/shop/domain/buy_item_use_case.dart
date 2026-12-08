@@ -29,19 +29,19 @@ class BuyItemUseCase {
 
     if (item.id == kBolaId &&
         (quantity > 1 || _inventory.countOf(kBolaId) > 0)) {
-      return const ActionResult.failure(kMsgBolaMax);
+      return ActionResult.failure(kMsgBolaMax);
     }
     if (_wallet.balance < total) {
-      return const ActionResult.failure(kMsgInsufficientCoins);
+      return ActionResult.failure(kMsgInsufficientCoins);
     }
     if (!_inventory.canAdd(quantity)) {
-      return const ActionResult.failure(kMsgBagFull);
+      return ActionResult.failure(kMsgBagFull);
     }
 
     try {
       await _shop.purchase(item, quantity);
     } catch (_) {
-      return const ActionResult.failure(kMsgShopBusy);
+      return ActionResult.failure(kMsgShopBusy);
     }
 
     final recorded = await _wallet.record(
@@ -50,9 +50,9 @@ class BuyItemUseCase {
       description: 'Beli ${item.name} ×$quantity',
     );
     if (!recorded) {
-      return const ActionResult.failure(kMsgInsufficientCoins);
+      return ActionResult.failure(kMsgInsufficientCoins);
     }
     await _inventory.add(item.id, quantity);
-    return const ActionResult.success();
+    return ActionResult.success();
   }
 }

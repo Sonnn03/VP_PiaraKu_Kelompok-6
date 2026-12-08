@@ -10,7 +10,7 @@ import 'package:afl_3/features/expeditions/data/expedition_service.dart';
 import 'package:afl_3/features/expeditions/domain/destination.dart';
 import 'package:afl_3/features/expeditions/domain/pending_reward.dart';
 
-class ExpeditionRepositoryImpl extends ChangeNotifier
+abstract class ExpeditionRepositoryImpl extends ChangeNotifier
     implements ExpeditionRepository {
   ExpeditionRepositoryImpl({
     required ExpeditionService service,
@@ -57,7 +57,7 @@ class ExpeditionRepositoryImpl extends ChangeNotifier
 
   @override
   Future<void> load() async {
-    final raw = await _storage.read(storageKey);
+    final raw = await _storage.getString(storageKey);
     if (raw == null) return;
     try {
       final json = jsonDecode(raw) as Map<String, dynamic>;
@@ -81,8 +81,8 @@ class ExpeditionRepositoryImpl extends ChangeNotifier
     notifyListeners();
   }
 
-  Future<void> _save() {
-    return _storage.write(
+  Future<void> _save() async {
+    await _storage.setString(
       storageKey,
       jsonEncode({
         'nextId': _nextId,
@@ -149,7 +149,7 @@ class ExpeditionRepositoryImpl extends ChangeNotifier
     required int startHour,
   }) async {
     // FR-EKS-03: satu pet maksimal satu ekspedisi.
-    if (isOnExpedition(petId)) {
+    if (isPetOnExpedition(petId)) {
       throw StateError('Pet $petId sudah berekspedisi');
     }
     final expedition = Expedition(

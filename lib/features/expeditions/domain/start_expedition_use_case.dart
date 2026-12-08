@@ -4,7 +4,7 @@ import 'package:afl_3/features/expeditions/domain/destination.dart';
 import 'package:afl_3/features/expeditions/domain/expedition_rules.dart';
 import 'package:afl_3/features/pets/data/game_clock_repository.dart';
 import 'package:afl_3/features/pets/data/pet_repository.dart';
-
+import 'package:afl_3/core/models/pet.dart';
 /// FR-EKS-02 / FR-EKS-03 berangkat ekspedisi.
 ///
 /// Memakai lebih dari satu repository (pet, jam, ekspedisi), jadi logikanya
@@ -26,6 +26,14 @@ class StartExpeditionUseCase {
   // pet yang sama lolos pemeriksaan sebelum ekspedisi pertama tercatat.
   final Set<String> _inProgress = {};
 
+  /// Mencari pet berdasarkan id dari daftar milik PetRepository.
+  Pet? _findPet(String petId) {
+    for (final pet in _pets.pets) {
+      if (pet.id == petId) return pet;
+    }
+    return null;
+  }
+
   Future<ActionResult> execute({
     required String petId,
     required Destination destination,
@@ -34,7 +42,7 @@ class StartExpeditionUseCase {
       return ActionResult.failure(ExpeditionRules.busyMessage);
     }
     try {
-      final pet = _pets.petById(petId);
+      final pet = _findPet(petId);
       if (pet == null) {
         return ActionResult.failure(ExpeditionRules.petNotFoundMessage);
       }
@@ -48,7 +56,10 @@ class StartExpeditionUseCase {
 
       // Semua syarat lolos: energi berkurang sebesar jumlah energi yang diperlukan, lalu
       // ekspedisi dicatat (pet, tujuan, jam mulai, jam selesai).
-      await _pets.adjustEnergy(petId, -destination.energyCost);
+      final updated = pet.copyWith(energy: pet.energy - destination.energyCost);
+      await _pets.replaceAllPets([
+        for (final p in _pets.pets) p.id == petId ? updated : p,
+      ]);
       await _expeditions.startExpedition(
         petId: petId,
         destination: destination,
