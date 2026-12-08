@@ -115,7 +115,7 @@ class AchievementTracker {
 
   bool _familyComplete() => _pets.pets.length >= AchievementRules.familySize;
 
-  bool _anyAdult() => _pets.pets.any((p) => p.stage == Stage.dewasa);
+  bool _anyAdult() => _pets.pets.any((p) => p.stage == PetStage.dewasa);
 
   /// Membuka pencapaian (sekali saja) lalu mencatat hadiahnya sebagai
   /// transaksi "Pencapaian: <nama>" (FR-PCP-01).
@@ -125,7 +125,7 @@ class AchievementTracker {
     final newlyUnlocked = await _achievements.unlock(id, hour);
     if (!newlyUnlocked) return;
     final definition = AchievementRules.definitionOf(id);
-    await _wallet.addTransaction(
+    await _wallet.record(
       hour: hour,
       amount: definition.reward,
       description: AchievementRules.rewardDescription(definition.name),

@@ -114,7 +114,12 @@ class ExpeditionViewModel extends ChangeNotifier {
           ),
       ];
 
-  String _petName(String petId) => _pets.petById(petId)?.name ?? 'Peliharaan';
+  String _petName(String petId) {
+    for (final pet in _pets.pets) {
+      if (pet.id == petId) return pet.name;
+    }
+    return 'Peliharaan';
+  }
 
   void selectPet(String petId) {
     _selectedPetId = petId;

@@ -61,7 +61,7 @@ class ClaimRewardUseCase {
       final hour = _clock.currentHour;
 
       // (2) Koin ekspedisi.
-      await _wallet.addTransaction(
+      await _wallet.record(
         hour: hour,
         amount: result.coins,
         description: ExpeditionRules.rewardDescription(reward.destinationName),
@@ -72,12 +72,12 @@ class ClaimRewardUseCase {
       final itemId = result.itemId;
       if (itemId != null) {
         final itemName = ExpeditionRules.itemName(itemId);
-        if (_inventory.hasSpaceFor(1)) {
-          await _inventory.addItem(itemId, 1);
+        if (_inventory.canAdd(1)) {
+          await _inventory.add(itemId, 1);
           message += ', +1 $itemName';
         } else {
           final replacement = _sellValueOf(itemId);
-          await _wallet.addTransaction(
+          await _wallet.record(
             hour: hour,
             amount: replacement,
             description: ExpeditionRules.fullInventoryDescription,
