@@ -54,7 +54,7 @@ abstract class ExpeditionRepository implements Listenable {
 
   bool isPetOnExpedition(String id);
 
-  int? getActiveExpeditionEndHour(String petId) {}
+  int? getActiveExpeditionEndHour(String petId);
 
   Future<void> processFinishedExpeditions(int newHour) async {}
 }
