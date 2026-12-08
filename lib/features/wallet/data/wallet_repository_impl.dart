@@ -18,7 +18,7 @@ class WalletRepositoryImpl extends ChangeNotifier implements WalletRepository {
   Future<void> load() async {
     final raw = _storage.read(_storageKey);
     if (raw == null) return;
-    final decoded = jsonDecode(raw) as List<dynamic>;
+    final decoded = jsonDecode(raw as String) as List<dynamic>;
     _transactions = List.unmodifiable(
       decoded.map((e) => Transaction.fromJson(e as Map<String, dynamic>)),
     );

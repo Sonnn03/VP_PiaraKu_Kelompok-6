@@ -17,7 +17,7 @@ class InventoryRepositoryImpl extends ChangeNotifier
 
   Future<void> load() async {
     final raw = _storage.read(_storageKey);
-    if (raw == null) return;
+    if (raw is! String) return;
     final decoded = jsonDecode(raw) as Map<String, dynamic>;
     _items = decoded.map((key, value) => MapEntry(key, value as int));
     notifyListeners();
