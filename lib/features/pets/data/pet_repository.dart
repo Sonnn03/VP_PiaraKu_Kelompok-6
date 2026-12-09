@@ -29,7 +29,7 @@ abstract class PetRepository extends ChangeNotifier {
   Future<void> addPet(Pet pet);
 
   /// Memperbarui satu peliharaan berdasarkan id-nya.
-  Future<void> updatePet(Pet pet, int i);
+  Future<void> updatePet(Pet pet);
 
   /// Memperbarui seluruh daftar peliharaan sekaligus (mis. saat advance time).
   Future<void> replaceAllPets(List<Pet> updatedPets);

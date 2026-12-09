@@ -122,7 +122,7 @@ class PetViewModel extends ChangeNotifier {
       cp: pet.cp + PetRules.playCpGain,
     );
 
-    await _petRepository.updatePet(updatedPet, _clockRepository.currentHour);
+    await _petRepository.updatePet(updatedPet);
     await _walletRepository.addCoins(
       coinsEarned,
       PetRules.playTransactionDescription,

@@ -126,7 +126,7 @@ class FeedPetUseCase {
     if (isVitamin) {
       await _petRepository.recordVitaminUsed(pet.id, currentDay);
     }
-    await _petRepository.updatePet(updatedPet, pet.id as int);
+    await _petRepository.updatePet(updatedPet);
 
     // FR-PCP-02: Evaluasi pencapaian (Sahabat Pertama, Dokter Hewan, Tumbuh Dewasa)
     await _achievementTracker.onPetFed(
