@@ -28,3 +28,4 @@ Item? findKnownItem(String id) {
   }
   return null;
 }
+const String kMsgCatalogFailed = 'Toko tidak bisa dibuka, coba lagi';
