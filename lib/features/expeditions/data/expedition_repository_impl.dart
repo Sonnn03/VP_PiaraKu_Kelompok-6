@@ -10,7 +10,7 @@ import 'package:afl_3/features/expeditions/data/expedition_service.dart';
 import 'package:afl_3/features/expeditions/domain/destination.dart';
 import 'package:afl_3/features/expeditions/domain/pending_reward.dart';
 
-abstract class ExpeditionRepositoryImpl extends ChangeNotifier
+class ExpeditionRepositoryImpl extends ChangeNotifier
     implements ExpeditionRepository {
   ExpeditionRepositoryImpl({
     required ExpeditionService service,
@@ -43,7 +43,13 @@ abstract class ExpeditionRepositoryImpl extends ChangeNotifier
   int get claimedRewardCount => _claimedCount;
 
   @override
-  bool isOnExpedition(String petId) => expeditionOf(petId) != null;
+  bool isPetOnExpedition(String petId) => expeditionOf(petId) != null;
+
+  @override
+  bool isOnExpedition(String petId) => isPetOnExpedition(petId);
+
+  @override
+  int? getActiveExpeditionEndHour(String petId) => expeditionOf(petId)?.endHour;
 
   @override
   Expedition? expeditionOf(String petId) {
@@ -53,7 +59,7 @@ abstract class ExpeditionRepositoryImpl extends ChangeNotifier
     return null;
   }
 
-  // load/save
+  // ---------------------------------------------------------------- load/save
 
   @override
   Future<void> load() async {
@@ -95,7 +101,7 @@ abstract class ExpeditionRepositoryImpl extends ChangeNotifier
 
   String _newId(String prefix) => '$prefix-${_nextId++}';
 
-  // server
+  // ------------------------------------------------------------------ server
 
   @override
   Future<List<Destination>> fetchDestinations() async {
@@ -140,7 +146,7 @@ abstract class ExpeditionRepositoryImpl extends ChangeNotifier
     throw FormatException('Tahap tidak dikenal dari server: $id');
   }
 
-  // ekspedisi
+  // ------------------------------------------------------------- ekspedisi
 
   @override
   Future<Expedition> startExpedition({
@@ -168,7 +174,7 @@ abstract class ExpeditionRepositoryImpl extends ChangeNotifier
   }
 
   @override
-  Future<void> finishExpeditionsUpTo(int hour) async {
+  Future<void> processFinishedExpeditions(int hour) async {
     final finished = _running.where((e) => e.endHour <= hour).toList();
     if (finished.isEmpty) return;
     _running = _running.where((e) => e.endHour > hour).toList();
